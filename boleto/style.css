@@ -73,3 +73,8 @@ dialog h2{font-size:24px;font-weight:800;line-height:1.15}#camcx video{min-heigh
 .lnk.cop{color:var(--azul);font-size:15px;padding:4px 0;min-height:36px}.b .s,.ur-v .av,.ur-h .av{color:#4A5270}.ur-v .av,.ur-h .av{color:#7A2A00}
 @media print{.lnk,.alerta{display:none!important}}
 .lnk.cop{display:block;text-align:left}.alerta.so-a{background:#9A4B00}.alerta.so-a .btn{color:#8A4300}
+
+/* Contagem dos números digitados */
+.conta{background:#fff;color:var(--tinta);border-radius:10px;margin-top:10px;padding:12px 14px}.trilho{height:12px;border-radius:6px;background:#E3E7F4;overflow:hidden}.trilho i{display:block;height:100%;width:0;border-radius:6px;background:#E0232B;transition:width .12s}.conta.ok .trilho i{background:var(--azul)}
+.conta p{margin-top:8px;font-size:17px;font-weight:600}.conta b{font-weight:800;font-size:19px;margin-right:8px;font-variant-numeric:tabular-nums}.conta.falta p{color:var(--verm)}.conta.ok p{color:var(--azul)}
+.treme{animation:treme .3s}@keyframes treme{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@media(prefers-reduced-motion:reduce){.treme{animation:none}.trilho i{transition:none}}

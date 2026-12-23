@@ -75,6 +75,13 @@ Se alguma não estiver instalada, avise e continue seguindo estas regras.
 - Filtro por loja (Todas, Loja 1, Loja 2) e busca por fornecedor ou valor. A mensagem do WhatsApp sempre leva as duas lojas.
 - No celular: topo curto e botão Câmera em destaque.
 
+## Digitar o código à mão
+- Barra de progresso abaixo do campo: vermelha enquanto falta número ou há erro, azul quando está completo e certo. Sempre com texto junto, não só a cor: "35 de 47. Faltam 12 números."
+- Total: 47 em boleto, 48 em conta ou imposto, 44 no código lido das barras.
+- Separar os números em grupos, como no papel, e avisar em qual parte está o erro, pelo dígito verificador.
+- Quando completar, mostrar vencimento e valor antes de lançar.
+- Se tentar lançar incompleto, não apagar o que foi digitado. Se veio do leitor, limpar o campo para o próximo bipe.
+
 ## Urgência
 - Destacar com cor e etiqueta: "VENCIDO há N dias" (vermelho), "VENCE HOJE" (laranja) e "VENCE AMANHÃ" (laranja claro). Vale para equipe e gestão.
 - Se o vencimento cair em dia sem banco, contar o último dia útil anterior: "PAGAR HOJE" ou "PAGAR ATÉ AMANHÃ".
