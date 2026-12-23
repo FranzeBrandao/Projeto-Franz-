@@ -1,0 +1,62 @@
+# Publica SOMENTE o Boletos da Semana, em public_html/boleto.
+# Roda quando o ramo "boletos-da-semana" recebe mudança.
+# Não toca no site institucional, em /compreaqui nem em /catalogo.
+name: Publicar Boletos da Semana
+
+on:
+  push:
+    branches: [boletos-da-semana]
+    paths:
+      - "boleto/**"
+      - ".github/workflows/publicar-boleto.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-boletos
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Testar as regras de leitura
+        run: |
+          for f in boleto/*.php; do php -l "$f"; done
+          php testes/regras.php
+
+      # Mesma conta FTP do site: tem que abrir em public_html, onde
+      # existe a pasta catalogo. Senão, para antes de enviar.
+      - name: Conferir a pasta de destino
+        env:
+          S: ${{ secrets.FTP_SERVIDOR }}
+          U: ${{ secrets.FTP_USUARIO }}
+          P: ${{ secrets.FTP_SENHA }}
+        run: |
+          if [ -z "$S" ] || [ -z "$U" ] || [ -z "$P" ]; then echo "::error::Faltam os segredos FTP_SERVIDOR, FTP_USUARIO e FTP_SENHA."; exit 1; fi
+          lista=$(curl -sS -k --ssl-reqd --connect-timeout 30 --list-only --user "$U:$P" "ftp://$S/") || { echo "::error::Não consegui entrar no FTP."; exit 1; }
+          if ! printf '%s\n' "$lista" | tr -d '\r' | grep -qx "catalogo"; then
+            echo "::error::A conta FTP não abriu em public_html. Nada foi enviado."; exit 1
+          fi
+
+      - name: Enviar para public_html/boleto
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_SENHA }}
+          protocol: ftps
+          local-dir: ./boleto/
+          server-dir: ./boleto/
+          dangerous-clean-slate: false
+
+      - name: Conferir no ar
+        run: |
+          B=https://farmaciabemestarsobral.com
+          r=$(curl -sS -X POST -H 'X-Boletos: 1' -H 'Content-Type: application/json' -d '{}' -w ' HTTP%{http_code}' "$B/boleto/api.php?acao=inicio")
+          echo "Sistema: $r"
+          for u in / /catalogo/ /compreaqui/ /boleto/ /boleto/config.php /boleto/lib.php; do echo "$u $(curl -sS -o /dev/null -w '%{http_code}' "$B$u")"; done
+          echo "$r" | grep -q '"instalado"' || { echo "::error::O sistema não respondeu como esperado."; exit 1; }

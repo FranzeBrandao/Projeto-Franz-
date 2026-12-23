@@ -1,0 +1,3 @@
+*.sqlite
+boleto_dados/
+.env
