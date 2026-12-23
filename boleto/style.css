@@ -62,3 +62,14 @@ dialog h2{font-size:24px;font-weight:800;line-height:1.15}#camcx video{min-heigh
 @media(prefers-reduced-motion:reduce){.laser.leu::after{animation:none}}
 [data-a=cnpjok],#ultimo .btn[data-a=cnpjok],[data-cam]{background:#fff!important;color:var(--tinta)!important;border:2px solid #9AA6D8!important}[data-a=cnpjok]:hover,[data-cam]:hover{border-color:var(--azul)!important}
 .split{display:flex;flex-wrap:wrap;gap:2px 16px}.split span{margin:0}
+
+/* Urgência */
+.selou{display:inline-block;font-size:14px;font-weight:800;border-radius:5px;padding:2px 9px;margin:0 6px 4px 0}
+.b.ur-v{background:#FDE4E4}.ur-v .selou{background:var(--verm);color:#fff}.ur-v .d b,.ur-v .r{color:var(--verm)}
+.b.ur-h{background:#FFE8CC}.ur-h .selou{background:#9A4B00;color:#fff}.ur-h .d b,.ur-h .r{color:#8A4300}
+.b.ur-a{background:#FFF6E6}.ur-a .selou{background:#FFE0B5;color:#6B3500;border:1px solid #D98A2B}
+.b:first-child{border-radius:9px 9px 0 0}.b:last-child{border-radius:0 0 9px 9px}.b:only-child{border-radius:9px}
+.alerta{background:var(--verm);color:#fff;border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.alerta strong{display:block;font-size:20px;font-weight:800;line-height:1.25}.alerta .btn{border-color:#fff;color:var(--verm)}
+.lnk.cop{color:var(--azul);font-size:15px;padding:4px 0;min-height:36px}.b .s,.ur-v .av,.ur-h .av{color:#4A5270}.ur-v .av,.ur-h .av{color:#7A2A00}
+@media print{.lnk,.alerta{display:none!important}}
+.lnk.cop{display:block;text-align:left}.alerta.so-a{background:#9A4B00}.alerta.so-a .btn{color:#8A4300}

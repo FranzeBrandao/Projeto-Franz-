@@ -34,10 +34,11 @@ function dataOk(string $s): ?string {
 }
 function valorOk(mixed $v): ?int { if ($v === null || $v === '') return null; if (!is_int($v) || $v <= 0 || $v > 9999999999) throw new Erro('Valor inválido.'); return $v; }
 function arruma(array $b): array {
-    $h = date('Y-m-d'); $v = $b['vencimento']; $b['aviso'] = null; $b['pagar_ate'] = $v;
+    $h = date('Y-m-d'); $v = $b['vencimento']; $b['aviso'] = null; $b['pagar_ate'] = $v; $b['pagar_antes'] = $v;
     if ($v && ($m = motivoFechado($v))) {
         $antes = diaUtil($v, -1); $dep = diaUtil($v, 1); $br = fn($d) => date('d/m', strtotime($d));
         if ($b['tipo'] === 'boleto') $b['pagar_ate'] = $dep;
+        $b['pagar_antes'] = $antes >= $h ? $antes : $b['pagar_ate'];
         $b['aviso'] = $antes >= $h ? "Vence em dia sem banco ($m). Pague até " . $br($antes) . '.' : ($b['tipo'] === 'boleto' && $dep >= $h ? "Venceu em dia sem banco ($m). Pague até " . $br($dep) . ', confira no banco se tem multa.' : null);
     }
     $b['cnpj_status'] = $b['cnpj'] === null ? 'conferir' : (isset(conf()['lojas'][$b['cnpj']]) ? 'ok' : 'outro');

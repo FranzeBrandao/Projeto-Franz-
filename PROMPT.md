@@ -75,8 +75,19 @@ Se alguma não estiver instalada, avise e continue seguindo estas regras.
 - Filtro por loja (Todas, Loja 1, Loja 2) e busca por fornecedor ou valor. A mensagem do WhatsApp sempre leva as duas lojas.
 - No celular: topo curto e botão Câmera em destaque.
 
+## Urgência
+- Destacar com cor e etiqueta: "VENCIDO há N dias" (vermelho), "VENCE HOJE" (laranja) e "VENCE AMANHÃ" (laranja claro). Vale para equipe e gestão.
+- Se o vencimento cair em dia sem banco, contar o último dia útil anterior: "PAGAR HOJE" ou "PAGAR ATÉ AMANHÃ".
+- Faixa vermelha no topo com quantidade e total dos urgentes. Na gestão, com botão "Enviar urgentes".
+- Boleto de outro CNPJ não entra nos urgentes.
+
+## Código para pagar
+- Em cada boleto, "Copiar código do boleto" copia só os números da linha digitável.
+- Em "Mais", "Enviar no WhatsApp" monta a mensagem de um boleto com fornecedor, vencimento, valor, loja e código em linha separada.
+- No "Resumo da semana", a opção de incluir o código de cada boleto vem marcada.
+
 ## WhatsApp, impressão e Excel
-- Mensagem pronta para copiar, por período: esta semana, até o fim da semana que vem ou todos.
+- Botão "Resumo da semana": mensagem pronta para copiar ou abrir no WhatsApp, por período: só urgentes, esta semana, até o fim da semana que vem ou todos.
 - Vencidos e hoje no topo; depois por dia, com fornecedor, parcela, valor e total do dia; no fim, total geral e por loja. Listar o que falta completar e os de outro CNPJ. Opção de incluir a linha digitável.
 - Imprimir em A4 e exportar CSV que abra no Excel.
 
